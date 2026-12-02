@@ -441,19 +441,19 @@ async function twist(knob,turns,dur){let lk=-1;await tween(dur||1,t=>{knob.userD
 const STEPS=[
  {t:'Level the platform',act:'Turn the 4 levelling feet to lift the base and make it flat.',parts:'Platform (already in place) · 4 feet',run:s1,
   pv:{pos:[1.9,1.3,2.5],tgt:[0,.05,.1],label:'Platform',hi:()=>[base],mk:()=>[[-.68,.03,-.3],[.68,.03,-.3],[-.68,.03,.3],[.68,.03,.3]]}},
- {t:'Bolt on the column',act:'Place the column on the glowing spot, then drive the 4 bolts.',parts:'Column with base plate · 4 bolts · screwdriver',run:s2,
+ {t:'Bolt on the column',act:'Place the column on the glowing spot, then drive the 4 bolts.',parts:'Column with base plate · 4 bolts · screwdriver',run:s2,man:()=>[[col,COL,[0,0,0]]],
   pv:{pos:[.6,1.7,3.0],tgt:[-1,.3,.5],label:'Column',hi:()=>[col],gh:()=>[[col,COL,[0,0,0]]],mk:()=>[[.06,.06],[-.06,.06],[-.06,-.06],[.06,-.06]].map(([a,b])=>[COL[0]+a,PY+.014,COL[2]+b])}},
- {t:'Insert the telescopic rod',act:'Slide the chrome rod down into the column, then lock the orange knob.',parts:'Chrome rod · orange lock knob',run:s3,
+ {t:'Insert the telescopic rod',act:'Slide the chrome rod down into the column, then lock the orange knob.',parts:'Chrome rod · orange lock knob',run:s3,man:()=>[[rod,[COL[0],PY+.3,COL[2]],[0,0,0]]],
   pv:{pos:[.6,1.7,3.0],tgt:[-1,.5,.6],label:'Chrome rod',hi:()=>[rod],gh:()=>[[rod,[COL[0],PY+.3,COL[2]],[0,0,0]]],mk:()=>[[COL[0]+.057,PY+.82,COL[2]]]}},
- {t:'Clamp the pulley arm',act:'Drop the pulley arm over the top of the rod and tighten its clamp knob.',parts:'Twin-pulley arm · clamp knob',run:s4,
+ {t:'Clamp the pulley arm',act:'Drop the pulley arm over the top of the rod and tighten its clamp knob.',parts:'Twin-pulley arm · clamp knob',run:s4,man:()=>[[arm,[COL[0],PY+1.15,COL[2]],[0,0,0]]],
   pv:{pos:[1.0,1.7,3.0],tgt:[-.4,.6,.6],label:'Pulley arm',hi:()=>[arm],gh:()=>[[arm,[COL[0],PY+1.15,COL[2]],[0,0,0]]],mk:()=>[[COL[0]-.06,PY+1.15,COL[2]]]}},
- {t:'Install the motor unit',act:'Set the motor unit on the base at the glowing spot and bolt down its 4 feet. Then plug in the driver board.',parts:'SG-01 motor unit · 4 bolts · driver plug',run:s5,
+ {t:'Install the motor unit',act:'Set the motor unit on the base at the glowing spot and bolt down its 4 feet. Then plug in the driver board.',parts:'SG-01 motor unit · 4 bolts · driver plug',run:s5,man:()=>[[mbox,BOX,[0,0,0]]],
   pv:{pos:[1.6,1.4,2.9],tgt:[.2,.2,.5],label:'SG-01 motor unit',hi:()=>[mbox],gh:()=>[[mbox,BOX,[0,0,0]]],mk:()=>brk.map(([x,z])=>[BOX[0]+x,PY+.012,BOX[2]+z])}},
- {t:'Thread cables, clip handles',act:'Pull the steel cables from the motor over both pulleys, then clip a handle on each end.',parts:'2 steel cables · 2 handles',run:s6,
+ {t:'Thread cables, clip handles',act:'Pull the steel cables from the motor over both pulleys, then clip a handle on each end.',parts:'2 steel cables · 2 handles',run:s6,man:()=>[[hA,HREL[0],[0,0,0]],[hB,HREL[1],[0,0,0]]],
   pv:{pos:[1.9,1.5,3.0],tgt:[.5,.5,.5],label:'Handles ×2',hi:()=>[hA,hB],gh:()=>[[hA,HREL[0],[0,0,0]],[hB,HREL[1],[0,0,0]]],mk:()=>[]}},
- {t:'Slide in the bench',act:'Roll the bench onto the platform, head end towards the column.',parts:'Adjustable bench',run:s7,
+ {t:'Slide in the bench',act:'Roll the bench onto the platform, head end towards the column.',parts:'Adjustable bench',run:s7,man:()=>[[bench,BENCH,[0,0,0]]],
   pv:{pos:[1.8,1.5,3.8],tgt:[.3,.2,1.2],label:'Bench',hi:()=>[bench],gh:()=>[[bench,BENCH,[0,0,0]]],mk:()=>[]}},
- {t:'Mount camera and phone',act:'Clamp the camera bracket on the column, then seat your phone in the holder.',parts:'Camera bracket · 2 clamp knobs · phone',run:s8,
+ {t:'Mount camera and phone',act:'Clamp the camera bracket on the column, then seat your phone in the holder.',parts:'Camera bracket · 2 clamp knobs · phone',run:s8,man:()=>[[rig,[COL[0],PY+.55,COL[2]+.035],[0,0,0]],[phone,phone.userData.home.p,[0,0,0]]],
   pv:{pos:[1.2,1.5,3.3],tgt:[-.2,.4,.9],label:'Camera + phone',hi:()=>[rig,phone],gh:()=>[[rig,[COL[0],PY+.55,COL[2]+.035],[0,0,0]],[phone,phone.userData.home.p,[0,0,0]]],mk:()=>[[COL[0]+.058,PY+.52,COL[2]+.041],[COL[0]-.058,PY+.52,COL[2]+.041]]}},
  {t:'Power on and test',act:'Switch on. Watch the handles pull and the app count your reps.',parts:'Power cable · SG-01 app',run:s9,
   pv:{pos:[2.2,1.4,3.2],tgt:[0,.5,0],label:'Ready to power on',hi:()=>[phone],gh:()=>[],mk:()=>[]}}
@@ -473,13 +473,34 @@ function preview(i){clearPreview();const s=STEPS[i];if(!s||!s.pv)return;const v=
 function updHL(t){ghostMat.opacity=.16+.14*(.5+.5*Math.sin(t*3));HL.arrows.forEach(a=>{a.position.y=a.userData.y0+Math.sin(t*4)*.03;});
  HL.marks.forEach(m=>{m.scale.setScalar(1+.25*Math.sin(t*5));});
  const tg=$('tag');if(HL.tag){const v=HL.tag.position.clone();v.y+=.32;v.project(camera);if(v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1){tg.style.display='block';tg.style.left=((v.x*.5+.5)*innerWidth)+'px';tg.style.top=((-v.y*.5+.5)*innerHeight)+'px';}else tg.style.display='none';}}
+/* ---------- manual drag-to-fit ---------- */
+const ray=new THREE.Raycaster(),pv2=new THREE.Vector2(),dPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hitP=new THREE.Vector3();
+let dragIt=null,manActive=false,manList=[],manStep=null;
+function setRay(e){pv2.x=(e.clientX/innerWidth)*2-1;pv2.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(pv2,camera);}
+window.addEventListener('pointerdown',e=>{if(!manActive||dragIt||e.target!==renderer.domElement)return;setRay(e);
+ for(const m of manList){if(m.done)continue;if(ray.intersectObject(m.o,true).length){dragIt=m;controls.enabled=false;e.stopPropagation();e.preventDefault();dPlane.constant=-m.p[1];click(700,.03,.03);break;}}},true);
+window.addEventListener('pointermove',e=>{if(!dragIt)return;setRay(e);const o=dragIt.o;
+ o.position.y+=(dragIt.p[1]-o.position.y)*.25;
+ o.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(dragIt.r[0],dragIt.r[1],dragIt.r[2])),.25);
+ if(ray.ray.intersectPlane(dPlane,hitP)){o.position.x=Math.max(-2.4,Math.min(2.4,hitP.x));o.position.z=Math.max(-1.8,Math.min(2.8,hitP.z));}});
+window.addEventListener('pointerup',async e=>{if(!dragIt)return;const m=dragIt;dragIt=null;controls.enabled=true;const o=m.o;
+ const dx=o.position.x-m.p[0],dz=o.position.z-m.p[2];
+ if(dx*dx+dz*dz<.09){m.done=true;await moveTo(o,m.p,m.r,.45,.04);thud();finishManIfDone();}
+ else{const L=o.userData.lay;await moveTo(o,L.p,L.r,.6,.15);}});
+function startManual(s){manActive=true;manStep=s;manList=s.man().map(a=>({o:a[0],p:a[1],r:a[2],done:false}));busy=true;ui();$('hint').textContent='✋ Drag the part with your finger into the glowing spot · drag empty space to look around';}
+async function finishManIfDone(){if(!manList.every(m=>m.done))return;manActive=false;clearPreview();$('hint').textContent='Drag to rotate · pinch to zoom · two-finger drag to pan';
+ try{await manStep.run();}catch(e){window.__errs.push('fix '+idx+': '+e.message);console.error(e);}
+ busy=false;idx++;ui();if(idx<STEPS.length)preview(idx);}
 const dotsEl=$('dots');STEPS.forEach(()=>dotsEl.appendChild(document.createElement('i')));
 let idx=0,busy=false,auto=false,started=false;
 function ui(){const ds=dotsEl.children;for(let i=0;i<ds.length;i++){ds[i].className=i<idx?'on':(i===idx?'cur':'');}
  if(idx>=STEPS.length){$('stepno').textContent='Complete';$('title').textContent='SG-01 assembled';$('desc').textContent='Everything is installed. Orbit around it or replay the demo.';$('need').textContent='';$('next').textContent='Done ✓';$('next').disabled=true;return;}
- const s=STEPS[idx];$('stepno').textContent='Step '+(idx+1)+' of '+STEPS.length;$('title').textContent=s.t;$('desc').innerHTML='<b>Do:</b> '+s.act;$('need').textContent='Parts: '+s.parts;$('next').disabled=busy;$('next').textContent=busy?'Working…':(idx===0?'Start step 1 ▶':'Do step '+(idx+1)+' ▶');}
-async function runStep(){if(busy||idx>=STEPS.length)return;busy=true;clearPreview();ui();click(600,.04,.04);
- try{await STEPS[idx].run();}catch(e){window.__errs.push('step '+idx+': '+e.message);console.error(e);}
+ const s=STEPS[idx];$('stepno').textContent='Step '+(idx+1)+' of '+STEPS.length;$('title').textContent=s.t;$('desc').innerHTML='<b>Do:</b> '+s.act;$('need').textContent='Parts: '+s.parts;$('next').disabled=busy;$('next').textContent=manActive?'✋ Drag the part into place…':(busy?'Working…':(s.man?'Fit step '+(idx+1)+' yourself ▶':(idx===0?'Start step 1 ▶':'Do step '+(idx+1)+' ▶')));}
+async function runStep(){if(busy||idx>=STEPS.length)return;const s=STEPS[idx];
+ if(s.man&&!auto){startManual(s);return;}
+ busy=true;clearPreview();ui();click(600,.04,.04);
+ if(auto&&s.man){for(const a of s.man()){a[0].position.set(a[1][0],a[1][1],a[1][2]);a[0].rotation.set(a[2][0],a[2][1],a[2][2]);a[0].visible=true;}}
+ try{await s.run();}catch(e){window.__errs.push('step '+idx+': '+e.message);console.error(e);}
  busy=false;idx++;ui();if(idx<STEPS.length){preview(idx);if(auto){await wait(2.2);if(auto&&!busy)runStep();}}}
 $('next').onclick=runStep;
 $('auto').onclick=()=>{auto=!auto;$('auto').classList.toggle('on',auto);if(auto&&!busy&&started&&idx<STEPS.length)runStep();};
@@ -510,21 +531,19 @@ async function s1(){await focus([1.6,.9,2.3],[0,.1,.3],1.4);
  await tween(2.4,t=>{setBaseY(BASEY0+(BASEY1-BASEY0)*t);feet.forEach((f,i)=>{f.nut.rotation.y=-t*PI*10*(1+i*.02);f.rod.rotation.y=-t*PI*10;});if(Math.random()<.2)click(1200,.01,.01);},eLin);
  thud();await tween(.7,t=>setGlow(.15+.5*Math.sin(t*PI)+.3*t));setGlow(.45);}
 async function s2(){await focus([.2,.95,1.15],[-.6,.25,-.1],1.3);
- await moveTo(col,COL,[0,0,0],1.7,.55);thud();
+ thud();
  const hp=[[.06,.06],[-.06,.06],[-.06,-.06],[.06,-.06]];
  for(const [dx,dz] of hp)await drive(COL[0]+dx,PY+.008,COL[2]+dz,{turns:4,dur:.8});
  await toolHome();}
 async function s3(){await focus([.8,1.2,1.7],[-.6,.9,-.15],1.3);
- await moveTo(rod,[COL[0],PY+1.35,COL[2]],[0,0,0],1.6,.4);
- await tween(1.6,t=>{rod.position.y=PY+1.35+(.3-1.35)*t;});click(250,.08,.1);
+ click(250,.08,.1);
  await tween(.7,t=>{rod.position.y=PY+.3+.12*Math.sin(t*PI);});
  await twist(colKnob,2.5,1.1);}
 async function s4(){await focus([.6,1.45,1.2],[-.5,1.2,-.15],1.3);
- await moveTo(arm,[COL[0],PY+1.55,COL[2]],[0,0,0],1.5,.35);
- await tween(1.2,t=>{arm.position.y=PY+1.55+(1.15-1.55)*t;});click(250,.08,.1);
+ click(250,.08,.1);
  await twist(armKnob,2.5,1.1);}
 async function s5(){await focus([.7,.75,1.3],[-.28,.28,-.2],1.3);
- await moveTo(mbox,BOX,[0,0,0],1.7,.5);thud();
+ thud();
  for(const [dx,dz] of brk)await drive(BOX[0]+dx,PY+.006,BOX[2]+dz,{turns:4,dur:.7});
  await toolHome();
  await focus([.35,.55,.65],[-.28,.22,-.2],1.2);
@@ -545,15 +564,14 @@ async function s6(){await focus([1.2,1.1,2.1],[-.4,.75,-.1],1.4);
  handleCtl.live=false;
  for(let i=0;i<2;i++){hel[i].set(HREL[i][0],HREL[i][1],HREL[i][2]);cabs[i].grow=.02;cabs[i].mesh.visible=true;}
  for(let i=0;i<2;i++){await tween(1.7,t=>{cabs[i].grow=Math.max(.02,t);cabs[i].set(cabPts(i,hel[i]));},eIO);click(500,.04,.05);}
- for(let i=0;i<2;i++){const h=[hA,hB][i];await moveTo(h,[HREL[i][0],HREL[i][1],HREL[i][2]],[0,0,0],1.2,.5);click(1500,.06,.04);}
+ click(1500,.06,.04);
  handleCtl.live=true;updCables();
  await tween(.7,t=>{hel.forEach((h,i)=>{h.y=HREL[i][1]+.06*Math.sin(t*PI*2);});updCables();});}
 async function s7(){await focus([1.6,1.0,2.5],[.2,.2,.2],1.3);
- await moveTo(bench,BENCH,[0,0,0],2.2,.25);thud();}
+ thud();}
 async function s8(){await focus([.5,.95,1.35],[-.6,.7,-.1],1.3);
- await moveTo(rig,[COL[0],PY+.55,COL[2]+.035],[0,0,0],1.6,.4);
  await twist(rk1,2,.8);await twist(rk2,2,.8);
- const hp=phone.userData.home;await moveTo(phone,hp.p,[0,0,0],1.5,.2);thud();
+ thud();
  phoneMode=1;phoneData.p=0;drawPhone();
  await tween(2.2,t=>{phoneData.p=t;drawPhone();},eLin);phoneData.p=1;drawPhone();click(1600,.06,.08);await wait(.6);
  phoneMode=2;phoneData.reps=0;phoneData.total=0;drawPhone();M.redled.emissiveIntensity=1.5;}
