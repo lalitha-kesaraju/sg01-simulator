@@ -439,21 +439,21 @@ async function twist(knob,turns,dur){let lk=-1;await tween(dur||1,t=>{knob.userD
 
 /* ---------- panel / steps ---------- */
 const STEPS=[
- {t:'Level the platform',act:'Turn the 4 levelling feet to lift the base and make it flat.',parts:'Platform (already in place) · 4 feet',run:s1,
+ {t:'Level the platform',act:'Turn the 4 levelling feet to lift the base and make it flat.',parts:'Platform (already in place) · 4 feet',run:s1,fixq:()=>[{k:'nut',i:0},{k:'nut',i:1},{k:'nut',i:2},{k:'nut',i:3}],tail:s1tail,
   pv:{pos:[1.9,1.3,2.5],tgt:[0,.05,.1],label:'Platform',hi:()=>[base],mk:()=>[[-.68,.03,-.3],[.68,.03,-.3],[-.68,.03,.3],[.68,.03,.3]]}},
- {t:'Bolt on the column',act:'Place the column on the glowing spot, then drive the 4 bolts.',parts:'Column with base plate · 4 bolts · screwdriver',run:s2,man:()=>[[col,COL,[0,0,0]]],
+ {t:'Bolt on the column',act:'Place the column on the glowing spot, then drive the 4 bolts.',parts:'Column with base plate · 4 bolts · screwdriver',run:s2,man:()=>[[col,COL,[0,0,0]]],fixq:()=>[[.06,.06],[-.06,.06],[-.06,-.06],[.06,-.06]].map(([a,b])=>({k:'screw',p:[COL[0]+a,PY+.008,COL[2]+b]})),
   pv:{pos:[.6,1.7,3.0],tgt:[-1,.3,.5],label:'Column',hi:()=>[col],gh:()=>[[col,COL,[0,0,0]]],mk:()=>[[.06,.06],[-.06,.06],[-.06,-.06],[.06,-.06]].map(([a,b])=>[COL[0]+a,PY+.014,COL[2]+b])}},
- {t:'Insert the telescopic rod',act:'Slide the chrome rod down into the column, then lock the orange knob.',parts:'Chrome rod · orange lock knob',run:s3,man:()=>[[rod,[COL[0],PY+.3,COL[2]],[0,0,0]]],
+ {t:'Insert the telescopic rod',act:'Slide the chrome rod down into the column, then lock the orange knob.',parts:'Chrome rod · orange lock knob',run:s3,man:()=>[[rod,[COL[0],PY+.3,COL[2]],[0,0,0]]],fixq:()=>[{k:'knob',o:colKnob,turns:2.5}],tail:s3tail,
   pv:{pos:[.6,1.7,3.0],tgt:[-1,.5,.6],label:'Chrome rod',hi:()=>[rod],gh:()=>[[rod,[COL[0],PY+.3,COL[2]],[0,0,0]]],mk:()=>[[COL[0]+.057,PY+.82,COL[2]]]}},
- {t:'Clamp the pulley arm',act:'Drop the pulley arm over the top of the rod and tighten its clamp knob.',parts:'Twin-pulley arm · clamp knob',run:s4,man:()=>[[arm,[COL[0],PY+1.15,COL[2]],[0,0,0]]],
+ {t:'Clamp the pulley arm',act:'Drop the pulley arm over the top of the rod and tighten its clamp knob.',parts:'Twin-pulley arm · clamp knob',run:s4,man:()=>[[arm,[COL[0],PY+1.15,COL[2]],[0,0,0]]],fixq:()=>[{k:'knob',o:armKnob,turns:2.5}],
   pv:{pos:[1.0,1.7,3.0],tgt:[-.4,.6,.6],label:'Pulley arm',hi:()=>[arm],gh:()=>[[arm,[COL[0],PY+1.15,COL[2]],[0,0,0]]],mk:()=>[[COL[0]-.06,PY+1.15,COL[2]]]}},
- {t:'Install the motor unit',act:'Set the motor unit on the base at the glowing spot and bolt down its 4 feet. Then plug in the driver board.',parts:'SG-01 motor unit · 4 bolts · driver plug',run:s5,man:()=>[[mbox,BOX,[0,0,0]]],
+ {t:'Install the motor unit',act:'Set the motor unit on the base at the glowing spot and bolt down its 4 feet. Then plug in the driver board.',parts:'SG-01 motor unit · 4 bolts · driver plug',run:s5,man:()=>[[mbox,BOX,[0,0,0]]],fixq:()=>brk.map(([x,z])=>({k:'screw',p:[BOX[0]+x,PY+.006,BOX[2]+z]})),tail:s5tail,
   pv:{pos:[1.6,1.4,2.9],tgt:[.2,.2,.5],label:'SG-01 motor unit',hi:()=>[mbox],gh:()=>[[mbox,BOX,[0,0,0]]],mk:()=>brk.map(([x,z])=>[BOX[0]+x,PY+.012,BOX[2]+z])}},
  {t:'Thread cables, clip handles',act:'Pull the steel cables from the motor over both pulleys, then clip a handle on each end.',parts:'2 steel cables · 2 handles',run:s6,man:()=>[[hA,HREL[0],[0,0,0]],[hB,HREL[1],[0,0,0]]],
   pv:{pos:[1.9,1.5,3.0],tgt:[.5,.5,.5],label:'Handles ×2',hi:()=>[hA,hB],gh:()=>[[hA,HREL[0],[0,0,0]],[hB,HREL[1],[0,0,0]]],mk:()=>[]}},
  {t:'Slide in the bench',act:'Roll the bench onto the platform, head end towards the column.',parts:'Adjustable bench',run:s7,man:()=>[[bench,BENCH,[0,0,0]]],
   pv:{pos:[1.8,1.5,3.8],tgt:[.3,.2,1.2],label:'Bench',hi:()=>[bench],gh:()=>[[bench,BENCH,[0,0,0]]],mk:()=>[]}},
- {t:'Mount camera and phone',act:'Clamp the camera bracket on the column, then seat your phone in the holder.',parts:'Camera bracket · 2 clamp knobs · phone',run:s8,man:()=>[[rig,[COL[0],PY+.55,COL[2]+.035],[0,0,0]],[phone,phone.userData.home.p,[0,0,0]]],
+ {t:'Mount camera and phone',act:'Clamp the camera bracket on the column, then seat your phone in the holder.',parts:'Camera bracket · 2 clamp knobs · phone',run:s8,man:()=>[[rig,[COL[0],PY+.55,COL[2]+.035],[0,0,0]],[phone,phone.userData.home.p,[0,0,0]]],fixq:()=>[{k:'knob',o:rk1,turns:2},{k:'knob',o:rk2,turns:2}],tail:s8tail,
   pv:{pos:[1.2,1.5,3.3],tgt:[-.2,.4,.9],label:'Camera + phone',hi:()=>[rig,phone],gh:()=>[[rig,[COL[0],PY+.55,COL[2]+.035],[0,0,0]],[phone,phone.userData.home.p,[0,0,0]]],mk:()=>[[COL[0]+.058,PY+.52,COL[2]+.041],[COL[0]-.058,PY+.52,COL[2]+.041]]}},
  {t:'Power on and test',act:'Switch on. Watch the handles pull and the app count your reps.',parts:'Power cable · SG-01 app',run:s9,
   pv:{pos:[2.2,1.4,3.2],tgt:[0,.5,0],label:'Ready to power on',hi:()=>[phone],gh:()=>[],mk:()=>[]}}
@@ -473,31 +473,65 @@ function preview(i){clearPreview();const s=STEPS[i];if(!s||!s.pv)return;const v=
 function updHL(t){ghostMat.opacity=.16+.14*(.5+.5*Math.sin(t*3));HL.arrows.forEach(a=>{a.position.y=a.userData.y0+Math.sin(t*4)*.03;});
  HL.marks.forEach(m=>{m.scale.setScalar(1+.25*Math.sin(t*5));});
  const tg=$('tag');if(HL.tag){const v=HL.tag.position.clone();v.y+=.32;v.project(camera);if(v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1){tg.style.display='block';tg.style.left=((v.x*.5+.5)*innerWidth)+'px';tg.style.top=((-v.y*.5+.5)*innerHeight)+'px';}else tg.style.display='none';}}
-/* ---------- manual drag-to-fit ---------- */
+/* ---------- manual drag-and-fix ---------- */
 const ray=new THREE.Raycaster(),pv2=new THREE.Vector2(),dPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hitP=new THREE.Vector3();
-let dragIt=null,manActive=false,manList=[],manStep=null;
+let dragIt=null,manActive=false,manList=[],manStep=null,draggables=[],fixQ=[],fixTap=null,nutTaps=0;
+const HINT0='Drag to rotate · pinch to zoom · two-finger drag to pan';
 function setRay(e){pv2.x=(e.clientX/innerWidth)*2-1;pv2.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(pv2,camera);}
-window.addEventListener('pointerdown',e=>{if(!manActive||dragIt||e.target!==renderer.domElement)return;setRay(e);
- for(const m of manList){if(m.done)continue;if(ray.intersectObject(m.o,true).length){dragIt=m;controls.enabled=false;e.stopPropagation();e.preventDefault();dPlane.constant=-m.p[1];click(700,.03,.03);break;}}},true);
+function ringAt(x,y,z,r,flat){const m=new THREE.Mesh(new THREE.TorusGeometry(r||.04,.007,8,28),arrowMat);if(flat)m.rotation.x=PI/2;m.position.set(x,y,z);m.renderOrder=19;scene.add(m);HL.marks.push(m);return m;}
+function proxyAt(x,y,z,r){const m=new THREE.Mesh(new THREE.SphereGeometry(r||.1,10,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));m.position.set(x,y,z);scene.add(m);return m;}
+function dropMark(m){if(!m)return;scene.remove(m);const i=HL.marks.indexOf(m);if(i>=0)HL.marks.splice(i,1);}
+window.addEventListener('pointerdown',e=>{if(e.target!==renderer.domElement)return;
+ if(fixTap){setRay(e);if(ray.intersectObject(fixTap.o,true).length){e.stopPropagation();e.preventDefault();tapFix();}return;}
+ if(!manActive||dragIt)return;setRay(e);
+ for(const m of draggables){if(m.done)continue;if(ray.intersectObject(m.o,true).length){dragIt=m;controls.enabled=false;e.stopPropagation();e.preventDefault();dPlane.constant=-m.p[1];click(700,.03,.03);break;}}},true);
 window.addEventListener('pointermove',e=>{if(!dragIt)return;setRay(e);const o=dragIt.o;
  o.position.y+=(dragIt.p[1]-o.position.y)*.25;
  o.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(dragIt.r[0],dragIt.r[1],dragIt.r[2])),.25);
  if(ray.ray.intersectPlane(dPlane,hitP)){o.position.x=Math.max(-2.4,Math.min(2.4,hitP.x));o.position.z=Math.max(-1.8,Math.min(2.8,hitP.z));}});
 window.addEventListener('pointerup',async e=>{if(!dragIt)return;const m=dragIt;dragIt=null;controls.enabled=true;const o=m.o;
- const dx=o.position.x-m.p[0],dz=o.position.z-m.p[2];
- if(dx*dx+dz*dz<.09){m.done=true;await moveTo(o,m.p,m.r,.45,.04);thud();finishManIfDone();}
+ const dx=o.position.x-m.p[0],dz=o.position.z-m.p[2],th=m.snapR?m.snapR*m.snapR:.09;
+ if(dx*dx+dz*dz<th){m.done=true;await moveTo(o,m.p,m.r,.4,.03);thud();if(m.onPlaced)m.onPlaced();else checkPartsDone();}
  else{const L=o.userData.lay;await moveTo(o,L.p,L.r,.6,.15);}});
-function startManual(s){manActive=true;manStep=s;manList=s.man().map(a=>({o:a[0],p:a[1],r:a[2],done:false}));busy=true;ui();$('hint').textContent='✋ Drag the part with your finger into the glowing spot · drag empty space to look around';}
-async function finishManIfDone(){if(!manList.every(m=>m.done))return;manActive=false;clearPreview();$('hint').textContent='Drag to rotate · pinch to zoom · two-finger drag to pan';
- try{await manStep.run();}catch(e){window.__errs.push('fix '+idx+': '+e.message);console.error(e);}
+function startManual(s){manActive=true;manStep=s;manList=(s.man?s.man():[]).map(a=>({o:a[0],p:a[1],r:a[2],done:false}));draggables=manList;busy=true;ui();
+ if(manList.length)$('hint').textContent='✋ Drag the part with your finger into the glowing spot · drag empty space to look around';else startFix();}
+function checkPartsDone(){if(manList.every(m=>m.done)){if(manStep.fixq)startFix();else finishWith(()=>manStep.run());}}
+async function finishWith(fn){manActive=false;draggables=[];clearPreview();$('hint').textContent=HINT0;
+ try{await fn();}catch(e){window.__errs.push('manual '+idx+': '+e.message);console.error(e);}
  busy=false;idx++;ui();if(idx<STEPS.length)preview(idx);}
+function startFix(){nutTaps=0;fixQ=manStep.fixq().slice();nextFix();}
+function nextFix(){if(!fixQ.length){if(manStep.tail)finishWith(()=>manStep.tail());else finishWith(async()=>{});return;}
+ const it=fixQ.shift();
+ if(it.k==='screw')setupScrew(it);else if(it.k==='knob')setupKnob(it);else if(it.k==='nut')setupNut(it);}
+function setupScrew(it){const x=it.p[0],y=it.p[1],z=it.p[2];const s=mkScrew();s.scale.setScalar(2);
+ const spawn=[x+.34,y+.34,z+.3];s.position.set(spawn[0],spawn[1],spawn[2]);s.userData.lay={p:spawn,r:[0,0,0]};
+ const px=proxyAt(0,0,0,.11);px.position.set(0,0,0);s.add(px);scene.add(s);
+ it.o=s;it.ring=ringAt(x,y+.014,z,.042,true);
+ const ent={o:s,p:[x,y+.05,z],r:[0,0,0],done:false,snapR:.14,onPlaced:()=>{draggables=[];s.scale.setScalar(1.15);it.taps=0;fixTap={o:s,k:'screw',it};$('hint').textContent='🔩 Tap the screw to drive it in';}};
+ draggables=[ent];$('hint').textContent='✋ Drag the screw to the glowing ring';}
+function setupKnob(it){const wp=new THREE.Vector3();it.o.getWorldPosition(wp);
+ it.ring=ringAt(wp.x,wp.y,wp.z,.05,false);it.proxy=proxyAt(wp.x,wp.y,wp.z,.11);it.taps=0;
+ fixTap={o:it.proxy,k:'knob',it};$('hint').textContent='🔧 Tap the orange knob to tighten it';}
+function setupNut(it){const f=feet[it.i];it.foot=f;
+ it.ring=ringAt(f.nut.position.x,.04,f.nut.position.z,.05,true);it.proxy=proxyAt(f.nut.position.x,.05,f.nut.position.z,.11);it.taps=0;
+ fixTap={o:it.proxy,k:'nut',it};$('hint').textContent='🔧 Tap the foot nut to level the base';}
+function tapFix(){const ft=fixTap;if(!ft)return;const it=ft.it;
+ if(ft.k==='screw'){it.taps++;const s=ft.o,r0=s.rotation.y,y0=s.position.y,ty=it.p[1]+.05*(1-it.taps/3);
+  tween(.15,t=>{s.rotation.y=r0-PI*1.5*t;s.position.y=y0+(ty-y0)*t;},eLin);click(1400+Math.random()*400,.02,.012);
+  if(it.taps>=3){fixTap=null;click(900,.05,.05);dropMark(it.ring);nextFix();}}
+ else if(ft.k==='knob'){it.taps++;const sp=it.o.userData.spin,a0=sp.rotation.y;
+  tween(.18,t=>{sp.rotation.y=a0-PI*t;},eLin);click(1100,.02,.015);
+  if(it.taps>=Math.ceil(it.turns*2)){fixTap=null;click(800,.05,.05);dropMark(it.ring);if(it.proxy)scene.remove(it.proxy);nextFix();}}
+ else if(ft.k==='nut'){it.taps++;const f=it.foot;f.nut.rotation.y-=PI*2;f.rod.rotation.y-=PI*2;nutTaps++;
+  setBaseY(BASEY0+(BASEY1-BASEY0)*nutTaps/12);click(1200,.015,.012);
+  if(it.taps>=3){fixTap=null;click(800,.05,.05);dropMark(it.ring);if(it.proxy)scene.remove(it.proxy);nextFix();}}}
 const dotsEl=$('dots');STEPS.forEach(()=>dotsEl.appendChild(document.createElement('i')));
 let idx=0,busy=false,auto=false,started=false;
 function ui(){const ds=dotsEl.children;for(let i=0;i<ds.length;i++){ds[i].className=i<idx?'on':(i===idx?'cur':'');}
  if(idx>=STEPS.length){$('stepno').textContent='Complete';$('title').textContent='SG-01 assembled';$('desc').textContent='Everything is installed. Orbit around it or replay the demo.';$('need').textContent='';$('next').textContent='Done ✓';$('next').disabled=true;return;}
  const s=STEPS[idx];$('stepno').textContent='Step '+(idx+1)+' of '+STEPS.length;$('title').textContent=s.t;$('desc').innerHTML='<b>Do:</b> '+s.act;$('need').textContent='Parts: '+s.parts;$('next').disabled=busy;$('next').textContent=manActive?'✋ Drag the part into place…':(busy?'Working…':(s.man?'Fit step '+(idx+1)+' yourself ▶':(idx===0?'Start step 1 ▶':'Do step '+(idx+1)+' ▶')));}
 async function runStep(){if(busy||idx>=STEPS.length)return;const s=STEPS[idx];
- if(s.man&&!auto){startManual(s);return;}
+ if((s.man||s.fixq)&&!auto){startManual(s);return;}
  busy=true;clearPreview();ui();click(600,.04,.04);
  if(auto&&s.man){for(const a of s.man()){a[0].position.set(a[1][0],a[1][1],a[1][2]);a[0].rotation.set(a[2][0],a[2][1],a[2][2]);a[0].visible=true;}}
  try{await s.run();}catch(e){window.__errs.push('step '+idx+': '+e.message);console.error(e);}
@@ -573,6 +607,25 @@ async function s8(){await focus([.5,.95,1.35],[-.6,.7,-.1],1.3);
  await twist(rk1,2,.8);await twist(rk2,2,.8);
  thud();
  phoneMode=1;phoneData.p=0;drawPhone();
+ await tween(2.2,t=>{phoneData.p=t;drawPhone();},eLin);phoneData.p=1;drawPhone();click(1600,.06,.08);await wait(.6);
+ phoneMode=2;phoneData.reps=0;phoneData.total=0;drawPhone();M.redled.emissiveIntensity=1.5;}
+/* ---------- manual-mode tails (finishing animations after the user fixes everything) ---------- */
+async function s1tail(){await tween(.7,t=>setGlow(.15+.5*Math.sin(t*PI)+.3*t));setGlow(.45);}
+async function s3tail(){await tween(.7,t=>{rod.position.y=PY+.3+.12*Math.sin(t*PI);});}
+async function s5tail(){await focus([.35,.55,.65],[-.28,.22,-.2],1.2);
+ await tween(1.3,t=>{hinge.rotation.y=1.95*t;});
+ const pcbSock=wl(-.1+.05,.045,.095),start=wl(.02,.16,.13);
+ plug.visible=true;harness.mesh.visible=true;updHarness(start);
+ const m1=new Cable(.0028,M.wireO),m2=new Cable(.0028,M.wireK);m1.mesh.visible=m2.mesh.visible=true;
+ m1.set([wl(-.13,.14,-.09),wl(-.15,.1,.0),wl(-.14,.06,.08),wl(-.1,.045,.1)],24);
+ m2.set([wl(-.13,.16,-.09),wl(-.17,.12,.0),wl(-.16,.07,.09),wl(-.12,.045,.1)],24);
+ await wait(.4);
+ await tween(1.4,t=>{const p=start.clone().lerp(pcbSock,t);p.y+=Math.sin(t*PI)*.03;updHarness(p);});click(1800,.06,.05);
+ pcb.children[pcb.children.length-1].material=new THREE.MeshStandardMaterial({color:0x102000,emissive:0x33ff66,emissiveIntensity:1.5});
+ await wait(.6);
+ await tween(1.2,t=>{hinge.rotation.y=1.95*(1-t);});thud();
+ await tween(.6,t=>{M.led.emissiveIntensity=1.2*t;});}
+async function s8tail(){phoneMode=1;phoneData.p=0;drawPhone();
  await tween(2.2,t=>{phoneData.p=t;drawPhone();},eLin);phoneData.p=1;drawPhone();click(1600,.06,.08);await wait(.6);
  phoneMode=2;phoneData.reps=0;phoneData.total=0;drawPhone();M.redled.emissiveIntensity=1.5;}
 const demo={on:false,t:0,total:0,el:0,last:-1,amp:1};
