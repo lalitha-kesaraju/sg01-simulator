@@ -481,18 +481,30 @@ function setRay(e){pv2.x=(e.clientX/innerWidth)*2-1;pv2.y=-(e.clientY/innerHeigh
 function ringAt(x,y,z,r,flat){const m=new THREE.Mesh(new THREE.TorusGeometry(r||.04,.007,8,28),arrowMat);if(flat)m.rotation.x=PI/2;m.position.set(x,y,z);m.renderOrder=19;scene.add(m);HL.marks.push(m);return m;}
 function proxyAt(x,y,z,r){const m=new THREE.Mesh(new THREE.SphereGeometry(r||.1,10,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));m.position.set(x,y,z);scene.add(m);return m;}
 function dropMark(m){if(!m)return;scene.remove(m);const i=HL.marks.indexOf(m);if(i>=0)HL.marks.splice(i,1);}
+let downXY=null,heldTap=false;
+function scrPos(v3){const v=v3.clone().project(camera);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight];}
+function partCenter(o){const b=new THREE.Box3().setFromObject(o),c=new THREE.Vector3();b.getCenter(c);return c;}
+async function dropPart(m){const o=m.o;const dx=o.position.x-m.p[0],dz=o.position.z-m.p[2],th=m.snapR?m.snapR*m.snapR:.09;
+ if(dx*dx+dz*dz<th){m.done=true;await moveTo(o,m.p,m.r,.4,.03);thud();if(m.onPlaced)m.onPlaced();else checkPartsDone();}
+ else{const L=o.userData.lay;await moveTo(o,L.p,L.r,.6,.15);}}
 window.addEventListener('pointerdown',e=>{if(e.target!==renderer.domElement)return;
- if(fixTap){setRay(e);if(ray.intersectObject(fixTap.o,true).length){e.stopPropagation();e.preventDefault();tapFix();}return;}
- if(!manActive||dragIt)return;setRay(e);
- for(const m of draggables){if(m.done)continue;if(ray.intersectObject(m.o,true).length){dragIt=m;controls.enabled=false;e.stopPropagation();e.preventDefault();dPlane.constant=-m.p[1];click(700,.03,.03);break;}}},true);
+ if(heldTap&&dragIt){setRay(e);if(ray.ray.intersectPlane(dPlane,hitP)){dragIt.o.position.x=Math.max(-2.4,Math.min(2.4,hitP.x));dragIt.o.position.z=Math.max(-1.8,Math.min(2.8,hitP.z));}
+  heldTap=false;const m=dragIt;dragIt=null;controls.enabled=true;dropPart(m);e.stopPropagation();e.preventDefault();return;}
+ if(fixTap){setRay(e);let hit=ray.intersectObject(fixTap.o,true).length>0;
+  if(!hit&&fixTap.wp){const sp=scrPos(fixTap.wp);hit=Math.hypot(e.clientX-sp[0],e.clientY-sp[1])<85;}
+  if(hit){e.stopPropagation();e.preventDefault();tapFix();}return;}
+ if(!manActive||dragIt)return;setRay(e);downXY=[e.clientX,e.clientY];
+ let best=null;
+ for(const m of draggables){if(m.done)continue;if(ray.intersectObject(m.o,true).length){best=m;break;}}
+ if(!best){let bd=1e9;for(const m of draggables){if(m.done)continue;const sp=scrPos(partCenter(m.o));const d=Math.hypot(e.clientX-sp[0],e.clientY-sp[1]);if(d<120&&d<bd){bd=d;best=m;}}}
+ if(best){dragIt=best;controls.enabled=false;e.stopPropagation();e.preventDefault();dPlane.constant=-best.p[1];click(700,.03,.03);}},true);
 window.addEventListener('pointermove',e=>{if(!dragIt)return;setRay(e);const o=dragIt.o;
  o.position.y+=(dragIt.p[1]-o.position.y)*.25;
  o.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(dragIt.r[0],dragIt.r[1],dragIt.r[2])),.25);
  if(ray.ray.intersectPlane(dPlane,hitP)){o.position.x=Math.max(-2.4,Math.min(2.4,hitP.x));o.position.z=Math.max(-1.8,Math.min(2.8,hitP.z));}});
-window.addEventListener('pointerup',async e=>{if(!dragIt)return;const m=dragIt;dragIt=null;controls.enabled=true;const o=m.o;
- const dx=o.position.x-m.p[0],dz=o.position.z-m.p[2],th=m.snapR?m.snapR*m.snapR:.09;
- if(dx*dx+dz*dz<th){m.done=true;await moveTo(o,m.p,m.r,.4,.03);thud();if(m.onPlaced)m.onPlaced();else checkPartsDone();}
- else{const L=o.userData.lay;await moveTo(o,L.p,L.r,.6,.15);}});
+window.addEventListener('pointerup',e=>{if(!dragIt)return;
+ if(downXY&&Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])<12&&!heldTap){heldTap=true;downXY=null;return;}
+ downXY=null;heldTap=false;const m=dragIt;dragIt=null;controls.enabled=true;dropPart(m);});
 function startManual(s){manActive=true;manStep=s;manList=(s.man?s.man():[]).map(a=>({o:a[0],p:a[1],r:a[2],done:false}));draggables=manList;busy=true;ui();
  if(manList.length)$('hint').textContent='✋ Drag the part with your finger into the glowing spot · drag empty space to look around';else startFix();}
 function checkPartsDone(){if(manList.every(m=>m.done)){if(manStep.fixq)startFix();else finishWith(()=>manStep.run());}}
@@ -507,14 +519,14 @@ function setupScrew(it){const x=it.p[0],y=it.p[1],z=it.p[2];const s=mkScrew();s.
  const spawn=[x+.34,y+.34,z+.3];s.position.set(spawn[0],spawn[1],spawn[2]);s.userData.lay={p:spawn,r:[0,0,0]};
  const px=proxyAt(0,0,0,.11);px.position.set(0,0,0);s.add(px);scene.add(s);
  it.o=s;it.ring=ringAt(x,y+.014,z,.042,true);
- const ent={o:s,p:[x,y+.05,z],r:[0,0,0],done:false,snapR:.14,onPlaced:()=>{draggables=[];s.scale.setScalar(1.15);it.taps=0;fixTap={o:s,k:'screw',it};$('hint').textContent='🔩 Tap the screw to drive it in';}};
+ const ent={o:s,p:[x,y+.05,z],r:[0,0,0],done:false,snapR:.14,onPlaced:()=>{draggables=[];s.scale.setScalar(1.15);it.taps=0;fixTap={o:s,k:'screw',it,wp:new THREE.Vector3(x,y+.05,z)};$('hint').textContent='🔩 Tap the screw to drive it in';}};
  draggables=[ent];$('hint').textContent='✋ Drag the screw to the glowing ring';}
 function setupKnob(it){const wp=new THREE.Vector3();it.o.getWorldPosition(wp);
  it.ring=ringAt(wp.x,wp.y,wp.z,.05,false);it.proxy=proxyAt(wp.x,wp.y,wp.z,.11);it.taps=0;
- fixTap={o:it.proxy,k:'knob',it};$('hint').textContent='🔧 Tap the orange knob to tighten it';}
+ fixTap={o:it.proxy,k:'knob',it,wp:wp};$('hint').textContent='🔧 Tap the orange knob to tighten it';}
 function setupNut(it){const f=feet[it.i];it.foot=f;
  it.ring=ringAt(f.nut.position.x,.04,f.nut.position.z,.05,true);it.proxy=proxyAt(f.nut.position.x,.05,f.nut.position.z,.11);it.taps=0;
- fixTap={o:it.proxy,k:'nut',it};$('hint').textContent='🔧 Tap the foot nut to level the base';}
+ fixTap={o:it.proxy,k:'nut',it,wp:it.proxy.position.clone()};$('hint').textContent='🔧 Tap the foot nut to level the base';}
 function tapFix(){const ft=fixTap;if(!ft)return;const it=ft.it;
  if(ft.k==='screw'){it.taps++;const s=ft.o,r0=s.rotation.y,y0=s.position.y,ty=it.p[1]+.05*(1-it.taps/3);
   tween(.15,t=>{s.rotation.y=r0-PI*1.5*t;s.position.y=y0+(ty-y0)*t;},eLin);click(1400+Math.random()*400,.02,.012);
@@ -652,6 +664,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  controls.update();renderer.render(scene,camera);}
 setBaseY(BASEY0);setGlow(.15);
 $('load').style.display='none';$('intro').style.display='flex';$('panel').style.display='block';
+const vb=document.createElement('div');vb.textContent='v4 · drag & fix';vb.style.cssText='position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);font-size:10px;color:#999;z-index:4;pointer-events:none';document.body.appendChild(vb);
 ui();
 $('openBox').onclick=async()=>{click(500,.05,.05);try{await unbox();}catch(e){window.__errs.push('unbox: '+e.message);}ui();preview(0);};
 requestAnimationFrame(loop);
