@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SA Technologies — AI Agents, Voice & Automation | Hyderabad</title>
+<meta name="description" content="SA Technologies, Hyderabad. Founder-led AI agents and automation company: Telugu voice agents, WhatsApp agents, business automation and AI products — live proof you can click and try.">
+<meta property="og:title" content="SA Technologies — AI Agents, Voice & Automation">
+<meta property="og:description" content="We build agents that do the daily work: answer calls, follow up enquiries, run bookings. Live products, pilot first.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FF4D24'/><text x='50' y='66' font-size='44' font-family='Georgia' font-weight='bold' fill='%23F4F1EA' text-anchor='middle'>SA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,900;1,9..144,650;1,9..144,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#F4F1EA;--paper:#FBF9F4;--ink:#111318;--ink2:#191c23;--mut:#5c6068;--mutd:#9aa0ab;--line:#11131822;--lined:#ffffff26;--red:#FF4D24;--lime:#D8FF3E;--blue:#2440FF}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}body{background:var(--bone);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+::selection{background:var(--lime)}a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding:0 22px}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:99}
+header{position:sticky;top:0;z-index:50;background:#111318e6;backdrop-filter:blur(16px);color:var(--bone)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:13px 0;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;line-height:1.1}.logo b{background:var(--red);color:#fff;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;font-family:Fraunces,Georgia,serif;font-size:17px}
+nav .btn{white-space:nowrap}
+.logo small{display:block;color:var(--mutd);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.links{display:flex;gap:26px;font-size:14px;font-weight:600}.links a{opacity:.85}.links a:hover{opacity:1;color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;font-size:15px;transition:.2s;border:2px solid transparent}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{transform:translateY(-2px);box-shadow:0 12px 28px #ff4d2455}
+.btn-ghost{border-color:#ffffff44;color:var(--bone)}.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-ink{background:var(--ink);color:var(--bone)}.btn-ink:hover{transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:14px}
+/* hero dark */
+.hero{background:var(--ink);color:var(--bone);position:relative;overflow:hidden}
+.hero:before{content:"SA";position:absolute;right:-40px;top:-70px;font-family:Fraunces,serif;font-weight:900;font-size:clamp(280px,38vw,520px);line-height:1;color:#ffffff08;pointer-events:none}
+.hero:after{content:"";position:absolute;left:-180px;bottom:-260px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#ff4d2438,transparent 65%);pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:84px 0 70px}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--lined);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(44px,7.4vw,96px);line-height:.98;letter-spacing:-.02em;margin:28px 0 24px;max-width:13ch}
+h1 em{font-style:italic;color:var(--red)}h1 .hl{background:var(--lime);color:var(--ink);padding:0 .14em;border-radius:.12em}
+.lede{font-size:clamp(17px,2.2vw,21px);color:#d6d2c8;max-width:62ch}
+.lede b{color:#fff}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--lined);margin-top:64px}
+.stat{padding:24px 18px 4px 0;border-right:1px solid var(--lined)}.stat:last-child{border:0}
+.stat b{font-family:Fraunces,serif;font-size:clamp(30px,4vw,46px);font-weight:900;display:block}
+.stat span{color:var(--mutd);font-size:13px;font-weight:600}
+/* marquee */
+.marq{background:var(--red);color:#fff;overflow:hidden;padding:13px 0;font-weight:800;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:92px 0}
+.kick{color:var(--red);margin-bottom:14px}
+h2{font-family:Fraunces,serif;font-weight:900;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.015em;max-width:18ch}
+h2 em{font-style:italic;color:var(--red)}
+.sub{color:var(--mut);font-size:17px;max-width:64ch;margin-top:16px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:32px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 48px #11131818;border-color:var(--ink)}
+.card .num{font-family:"JetBrains Mono",monospace;color:var(--red);font-weight:700;font-size:13px}
+.card h3{font-family:Fraunces,serif;font-size:29px;font-weight:900;margin:12px 0 10px;line-height:1.1}
+.card p{color:var(--mut);font-size:15.5px}
+.out{margin-top:18px;background:var(--bone);border-left:4px solid var(--lime);padding:12px 16px;border-radius:0 14px 14px 0;font-weight:700;font-size:14.5px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.wave{display:flex;gap:4px;align-items:center;height:44px;margin-top:20px}
+.wave i{flex:1;background:var(--red);border-radius:99px;animation:wv 1.1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+/* proof */
+.proof{background:var(--ink);color:var(--bone)}
+.proof .sub{color:var(--mutd)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.p{background:var(--ink2);border:1px solid var(--lined);border-radius:24px;padding:28px;display:flex;flex-direction:column;transition:.25s}
+.p:hover{transform:translateY(-5px);border-color:var(--lime)}
+.p .mono{color:var(--lime)}
+.p h3{font-family:Fraunces,serif;font-size:26px;font-weight:900;margin:10px 0 8px}
+.p p{color:var(--mutd);font-size:14.5px;flex:1}
+.p a.go{margin-top:20px;font-weight:800;color:#fff}.p a.go:hover{color:var(--lime)}
+.p.wide{grid-column:span 2;background:linear-gradient(120deg,#1d130e,#191c23 60%);border-color:#ff4d2455}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.step{border-top:3px solid var(--ink);padding-top:20px}
+.step b{font-family:Fraunces,serif;font-size:44px;font-weight:900;color:var(--red)}
+.step h3{font-size:18px;font-weight:800;margin:8px 0}
+.step p{color:var(--mut);font-size:14.5px}
+/* who */
+.who{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.who p.big{font-family:Fraunces,serif;font-size:clamp(23px,3vw,32px);font-weight:650;line-height:1.3}
+.who p.big em{color:var(--red);font-style:italic}
+.checks{list-style:none;margin-top:26px;display:grid;gap:13px;font-weight:600}
+.checks li:before{content:"✓ ";color:var(--red);font-weight:900}
+.panel{background:var(--ink);color:var(--bone);border-radius:28px;padding:34px}
+.panel h3{font-family:Fraunces,serif;font-size:27px;font-weight:900;margin-bottom:14px}
+.panel p{color:var(--mutd);font-size:15px;margin-bottom:14px}
+.panel a{color:var(--lime);font-weight:800}
+/* faq */
+.faq{max-width:820px;margin-top:44px}
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--red);font-size:22px}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:12px;max-width:68ch}
+/* contact */
+.contact{background:var(--red);color:#fff;text-align:center}
+.contact h2{margin:auto;max-width:16ch}.contact h2 em{color:var(--lime)}
+.contact p{max-width:56ch;margin:18px auto 0;color:#ffe3da;font-size:17px}
+.contact .cta{justify-content:center}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{transform:translateY(-2px)}
+.btn-ow{border-color:#ffffff88;color:#fff}.btn-ow:hover{border-color:#fff}
+footer{background:var(--ink);color:var(--mutd);padding:44px 0;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--bone);font-weight:700}
+.fine{margin-top:22px;border-top:1px solid var(--lined);padding-top:18px;max-width:90ch}
+.sticky{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+@media(max-width:900px){.svc,.grid,.who{grid-template-columns:1fr}.p.wide{grid-column:span 1}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stat{border:0;padding-bottom:18px}.links{display:none}section{padding:64px 0}
+.sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;background:var(--ink);color:#fff;border-radius:999px;padding:8px;gap:8px;box-shadow:0 18px 40px #0006}
+.sticky a{flex:1;text-align:center;padding:12px;border-radius:999px;font-weight:800;font-size:14px}.sticky a:first-child{background:var(--red)}}
+</style></head><body>
+<div id="bar"></div>
+<header><div class="wrap"><nav>
+<a class="logo" href="#"><b>SA</b><span>SA Technologies<small>Hyderabad · AI Agents & Automation</small></span></a>
+<div class="links"><a href="#services">Services</a><a href="#proof">Live proof</a><a href="#how">How we work</a><a href="#faq">FAQ</a><a href="../">Founder ↗</a></div>
+<a class="btn btn-red btn-sm" href="https://wa.me/916305164517?text=Hi%20SA%20Technologies%2C%20I%20want%20to%20hear%20the%20voice%20agent%20demo" target="_blank" rel="noopener">▶ Hear voice demo</a>
+</nav></div></header>
+
+<div class="hero"><div class="wrap hero-in">
+<span class="eyebrow"><span class="dot"></span> Founder-led · Hyderabad, India · <span id="clock">--:-- IST</span></span>
+<h1>Agents that do the <em>daily work,</em> not demos that die in a deck.</h1>
+<p class="lede">SA Technologies builds <b>AI voice agents, WhatsApp agents and business automation</b> for small businesses and early founders — enquiries answered on time, calls followed up, bookings handled, every day. Everything below is <b>live. Click it and try it.</b></p>
+<div class="cta">
+<a class="btn btn-red" href="https://wa.me/916305164517?text=Hi%20SA%20Technologies%2C%20put%20me%20on%20a%20live%20voice%20agent%20demo%20call" target="_blank" rel="noopener">▶ Hear the voice agent</a>
+<a class="btn btn-ghost" href="#proof">See live products ↓</a>
+</div>
+<div class="stats">
+<div class="stat"><b data-n="7">0</b><span>+ live products shipped</span></div>
+<div class="stat"><b data-n="10008">0</b><span>legal drafts live on LegalVerse</span></div>
+<div class="stat"><b data-n="72">0</b><span>video styles in Cinema Assemble</span></div>
+<div class="stat"><b>2024</b><span>building since, founder-led</span></div>
+</div>
+</div></div>
+<div class="marq"><div>VOICE AGENTS ✦ WHATSAPP AGENTS ✦ BUSINESS AUTOMATION ✦ AI PRODUCTS ✦ TELUGU-FIRST ✦ PILOT FIRST ✦ VOICE AGENTS ✦ WHATSAPP AGENTS ✦ BUSINESS AUTOMATION ✦ AI PRODUCTS ✦ TELUGU-FIRST ✦ PILOT FIRST ✦&nbsp;</div></div>
+
+<section id="services"><div class="wrap">
+<p class="mono kick rv">What we build</p>
+<h2 class="rv">You don't need another tool. You need the work <em>done daily.</em></h2>
+<p class="sub rv">Tools are easy to buy and easy to abandon. We set the system up inside your business, tune it on your real enquiries, and stay responsible when something breaks. You see the result.</p>
+<div class="svc">
+<article class="card rv"><span class="num">01</span><h3>AI voice agents</h3>
+<p>Phone agents that answer and call back in spoken Hyderabad Telugu and English — enquiry handling, appointment booking, payment and follow-up reminders. The agent always says it's an AI assistant, never pretends to be human.</p>
+<div class="wave" aria-hidden="true"></div>
+<div class="out">Outcome: no missed call goes unanswered, no follow-up depends on memory.</div>
+<div class="tags"><span class="tag">Telugu + English</span><span class="tag">Inbound & outbound</span><span class="tag">Real phone lines</span></div></article>
+<article class="card rv"><span class="num">02</span><h3>WhatsApp agents</h3>
+<p>Your customers already live on WhatsApp. We build agents that answer product and price questions, capture enquiries, book slots and chase pending replies — in the language your customers actually type.</p>
+<div class="out">Outcome: enquiries answered in minutes, even at 11 pm.</div>
+<div class="tags"><span class="tag">Enquiry capture</span><span class="tag">Booking</span><span class="tag">Follow-up</span></div></article>
+<article class="card rv"><span class="num">03</span><h3>Business automation</h3>
+<p>The unglamorous plumbing: lead routing, quotation and invoice follow-up, collection reminders, daily reports to the owner, CRM and sheet updates — connected with n8n, Make, Zapier or custom code where it matters.</p>
+<div class="out">Outcome: the repetitive chasing happens without you.</div>
+<div class="tags"><span class="tag">n8n / Make / Zapier</span><span class="tag">RAG & multi-agent</span><span class="tag">Owner reports</span></div></article>
+<article class="card rv"><span class="num">04</span><h3>AI products, end to end</h3>
+<p>For founders: backend, AI layer and product surface shipped as one working thing — FastAPI, Python, AWS, LLM pipelines. The products below are ours, live, and built exactly this way.</p>
+<div class="out">Outcome: a product real users can open today, not a prototype.</div>
+<div class="tags"><span class="tag">FastAPI · Python · AWS</span><span class="tag">LLM products</span><span class="tag">MVPs that ship</span></div></article>
+<article class="card rv"><span class="num">05</span><h3>Camera AI on existing CCTV</h3>
+<p>Alerts from the cameras you already have — night movement, loitering near the gate, wrong parking — sent to the guard's or owner's phone with a snapshot and clip. Currently in pilot stage, offered as a free on-site pilot first.</p>
+<div class="out">Outcome: your existing CCTV starts telling you things. <b>Pilot stage — honest label.</b></div>
+<div class="tags"><span class="tag">No new cameras</span><span class="tag">14-day pilot</span><span class="tag">Snapshot + clip alerts</span></div></article>
+<article class="card rv" style="background:var(--ink);color:var(--bone)"><span class="num">→</span><h3>Not sure which fits?</h3>
+<p style="color:var(--mutd)">Tell us the one daily task that eats your time or loses you customers. If an agent can't genuinely do it, we'll say so plainly instead of selling you one.</p>
+<div class="cta" style="margin-top:24px"><a class="btn btn-red" href="https://wa.me/916305164517?text=Hi%20SA%20Technologies%2C%20this%20daily%20task%20eats%20my%20time%3A" target="_blank" rel="noopener">Describe the task on WhatsApp</a></div></article>
+</div></div></section>
+
+<section class="proof" id="proof"><div class="wrap">
+<p class="mono kick rv" style="color:var(--lime)">Live proof — click and try</p>
+<h2 class="rv">No screenshots. <em style="color:var(--lime)">Working products.</em></h2>
+<p class="sub rv">Every link below opens a real, running product or client site. Judge us by what loads, not by what we claim.</p>
+<div class="grid">
+<article class="p wide rv"><span class="mono">Voice AI · Flagship</span><h3>Vani AI</h3>
+<p>Live Telugu voice agents on real phone lines — refunds, appointments, a Hyderabad property desk. Built for how people here actually speak, not textbook Telugu. Best experienced on a call, not a webpage.</p>
+<a class="go" href="https://wa.me/916305164517?text=Hi%20SA%20Technologies%2C%20I%20want%20to%20hear%20the%20Vani%20AI%20voice%20agent%20demo" target="_blank" rel="noopener">▶ Hear a demo call →</a></article>
+<article class="p rv"><span class="mono">Legal AI</span><h3>LegalVerse</h3>
+<p>AI legal drafting for Indian advocates — 10,008 state-ready drafts, case-file analysis and cross-examination building from charge-sheet photos.</p>
+<a class="go" href="https://legalverse.in" target="_blank" rel="noopener">legalverse.in ↗</a></article>
+<article class="p rv"><span class="mono">EdTech</span><h3>CareerBoost / Mithra</h3>
+<p>A scheduled AI tuition teacher — fixed class timings, Telugu voice teaching, Saturday exams, Sunday parent reports. Full tuition replacement, not a doubt chatbot.</p>
+<a class="go" href="https://carreerboost-advanced.vercel.app" target="_blank" rel="noopener">Open the demo ↗</a></article>
+<article class="p rv"><span class="mono">Creator AI</span><h3>Cinema Assemble</h3>
+<p>Script-first video editor for Telugu creators — 72 styles, voiceover, music and assembly from a phone-friendly intake.</p>
+<a class="go" href="https://cinema-assemble-production.up.railway.app" target="_blank" rel="noopener">Open Cinema Assemble ↗</a></article>
+<article class="p rv"><span class="mono">Client work · Artist</span><h3>Deepika'z Art</h3>
+<p>Live client site for a wedding and portrait artist — gallery, pricing and enquiry-to-WhatsApp booking flow.</p>
+<a class="go" href="https://deepikaz-art.vercel.app" target="_blank" rel="noopener">deepikaz-art.vercel.app ↗</a></article>
+<article class="p rv"><span class="mono">Client work · Travel</span><h3>Himalayan Marmot</h3>
+<p>Ladakh tour operator site — 13 live packages with brochures and WhatsApp enquiries routed to the owner.</p>
+<a class="go" href="https://www.himalayanmarmotladakh.com" target="_blank" rel="noopener">himalayanmarmotladakh.com ↗</a></article>
+<article class="p rv"><span class="mono">Company</span><h3>SA Technologies</h3>
+<p>Our own site and LinkedIn page — who we are, what we build, and how to reach the founder directly.</p>
+<a class="go" href="https://sa-technologies-umber.vercel.app" target="_blank" rel="noopener">Company site ↗</a>
+<a class="go" href="https://www.linkedin.com/company/sa-technologies-hyderabad/" target="_blank" rel="noopener">LinkedIn page ↗</a></article>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<p class="mono kick rv">How we work</p>
+<h2 class="rv">Pilot first. <em>Proof before payment talk.</em></h2>
+<div class="steps">
+<div class="step rv"><b>1</b><h3>See it working</h3><p>A live demo on your kind of enquiry or call — not slides, not a recorded pitch.</p></div>
+<div class="step rv"><b>2</b><h3>Small real pilot</h3><p>One workflow, your real customers, a short fixed window. Small enough to say yes to.</p></div>
+<div class="step rv"><b>3</b><h3>Guardrails</h3><p>What the agent may say, what it must never promise, and when a human takes over — agreed in writing.</p></div>
+<div class="step rv"><b>4</b><h3>Run & improve</h3><p>We operate it daily, fix what breaks, and report what it actually handled.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap who">
+<div class="rv">
+<p class="mono kick">Who you're dealing with</p>
+<p class="big">SA Technologies is <em>founder-led.</em> You talk to the person who builds it — Rohith Kesaraju, backend and AI engineer from Hyderabad.</p>
+<ul class="checks">
+<li>Builds and runs everything himself — no hand-off to a junior after the sale</li>
+<li>Teaches 18 tuition students daily, so the products are built for real parents, owners and customers — not demo audiences</li>
+<li>Telugu-first, WhatsApp-first, because that's how his customers actually buy</li>
+<li>Straight answers: pilot stage is labelled pilot stage, limits are stated upfront</li>
+</ul>
+</div>
+<aside class="panel rv"><h3>The founder's page</h3>
+<p>Want the person behind the company — background, stack and the full product list in one place?</p>
+<p><a href="../">Rohith Kesaraju — personal portfolio →</a></p>
+<p style="margin-top:20px">Or connect directly:<br><a href="https://www.linkedin.com/in/rohithkesaraju" target="_blank" rel="noopener">linkedin.com/in/rohithkesaraju ↗</a></p>
+</aside>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+<p class="mono kick rv">Straight answers</p>
+<h2 class="rv">Before you ask</h2>
+<div class="faq rv">
+<details><summary>"We can build this ourselves with AI tools."</summary><p>You can. The tool is not the hard part — doing it every day, on time, and fixing it when something breaks is. That part we take care of, so you only see the result.</p></details>
+<details><summary>Will the voice agent pretend to be human?</summary><p>No. Our agents introduce themselves as AI assistants. Customers respect the honesty, and it keeps you out of trouble.</p></details>
+<details><summary>How fast can a pilot start?</summary><p>Days, not weeks — the systems already exist and get tuned to your business. Exact scope and timeline are agreed in writing before the pilot starts.</p></details>
+<details><summary>What does it cost?</summary><p>It depends on the workflow, and we don't quote blind. See the pilot working first; the number comes in writing after scope is clear — never as a surprise later.</p></details>
+<details><summary>Is SA Technologies a registered company?</summary><p>Not yet — we're founder-led and incorporation is in progress. We'd rather tell you that on this page than have you find out later. Engagements are scoped small and pilot-first for exactly this reason.</p></details>
+</div></div></section>
+
+<section class="contact"><div class="wrap">
+<h2 class="rv">Hear the agent talk. <em>Then decide.</em></h2>
+<p class="rv">One WhatsApp message and we'll put you on a live demo call — Telugu or English, your pick. No pitch deck, no pressure.</p>
+<div class="cta rv">
+<a class="btn btn-white" href="https://wa.me/916305164517?text=Hi%20SA%20Technologies%2C%20I%20want%20to%20hear%20the%20voice%20agent%20demo" target="_blank" rel="noopener">WhatsApp +91 63051 64517</a>
+<a class="btn btn-ow" href="https://www.linkedin.com/company/sa-technologies-hyderabad/" target="_blank" rel="noopener">SA on LinkedIn ↗</a>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="foot">
+<span><b style="color:var(--bone)">SA Technologies</b> · Hyderabad, Telangana</span>
+<span><a href="../">Founder portfolio</a> · <a href="https://sa-technologies-umber.vercel.app" target="_blank" rel="noopener">Company site</a> · <a href="https://www.linkedin.com/company/sa-technologies-hyderabad/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://wa.me/916305164517" target="_blank" rel="noopener">WhatsApp</a></span>
+</div>
+<p class="fine">SA Technologies is a founder-led venture run by Rohith Kesaraju; company incorporation is in progress and no registration is claimed. Products marked pilot stage are exactly that. No client results are quoted on this page that you cannot verify by opening the links above.</p>
+</div></footer>
+<div class="sticky"><a href="https://wa.me/916305164517?text=Hi%20SA%20Technologies%2C%20I%20want%20to%20hear%20the%20voice%20agent%20demo" target="_blank" rel="noopener">▶ Hear voice demo</a><a href="#proof">Live proof</a></div>
+<script>
+const w=document.querySelector('.wave');if(w){for(let i=0;i<42;i++){const b=document.createElement('i');b.style.height=(12+Math.random()*32)+'px';b.style.animationDelay=(i*0.045)+'s';w.appendChild(b)}}
+function clock(){const t=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:true});document.getElementById('clock').textContent=t.toUpperCase()+' IST'}clock();setInterval(clock,30000);
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1300);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+</script></body></html>
